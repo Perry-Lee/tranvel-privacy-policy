@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Tranvel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --muted: #5c5c7a;
+      --subtle: #a0a0b8;
+      --line: #e8e8f0;
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --accent: #2d6a4f;
+      --accent-light: #e8f5ee;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 64px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, #2d6a4f33 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(145deg, #2d6a4f, #52b788);
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px #0006;
+    }
+    .app-icon svg { width: 36px; height: 36px; }
+    header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    header h1 em { font-style: italic; color: #52b788; }
+    header p {
+      color: #ffffffaa;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    /* ── Layout ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    /* ── Effective date banner ── */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 20px;
+      margin-bottom: 56px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .meta-bar svg { flex-shrink: 0; }
+
+    /* ── Section ── */
+    section {
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: rise 0.5s ease forwards;
+    }
+    section:nth-child(1) { animation-delay: 0.05s; }
+    section:nth-child(2) { animation-delay: 0.10s; }
+    section:nth-child(3) { animation-delay: 0.15s; }
+    section:nth-child(4) { animation-delay: 0.20s; }
+    section:nth-child(5) { animation-delay: 0.25s; }
+    section:nth-child(6) { animation-delay: 0.30s; }
+    section:nth-child(7) { animation-delay: 0.35s; }
+    section:nth-child(8) { animation-delay: 0.40s; }
+    section:nth-child(9) { animation-delay: 0.45s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-light);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    h2 .icon svg { width: 16px; height: 16px; color: var(--accent); }
+
+    p { color: var(--ink); margin-bottom: 14px; font-size: 0.9375rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Permission cards ── */
+    .permission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .perm-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .perm-card:hover {
+      border-color: #52b78850;
+      box-shadow: 0 4px 16px #0000000a;
+    }
+    .perm-card .label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .perm-card .title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .perm-card .desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── Data table ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: 4px;
+    }
+    .data-table thead tr {
+      background: var(--ink);
+      color: #fff;
+    }
+    .data-table thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .data-table thead th:first-child { border-radius: 8px 0 0 0; }
+    .data-table thead th:last-child  { border-radius: 0 8px 0 0; }
+    .data-table tbody tr { border-bottom: 1px solid var(--line); }
+    .data-table tbody tr:last-child { border-bottom: none; }
+    .data-table tbody td {
+      padding: 12px 16px;
+      vertical-align: top;
+      color: var(--ink);
+    }
+    .data-table tbody tr:nth-child(even) td { background: #f5f5fb; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .badge-no  { background: #e8f5ee; color: #2d6a4f; }
+    .badge-yes { background: #fff3cd; color: #856404; }
+    .badge-icloud { background: #e8f0fe; color: #1a5fa8; }
+
+    /* ── Third party ── */
+    .third-party-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+    .third-party-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .tp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    .tp-name { font-weight: 500; font-size: 0.9rem; }
+    .tp-desc { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      text-align: center;
+    }
+    .contact-box p { color: #ffffffcc; margin-bottom: 16px; }
+    .contact-box .contact-email {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .contact-box .contact-email:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 500px) {
+      .permission-grid { grid-template-columns: 1fr; }
+      .data-table { font-size: 0.8rem; }
+      .data-table tbody td, .data-table thead th { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><em>Tranvel</em></h1>
+  <p>Travel Translator</p>
+</header>
+
+<main>
+
+  <div class="meta-bar">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Effective Date: July 1, 2025 &nbsp;·&nbsp; Last Updated: July 1, 2025
+  </div>
+
+  <!-- Overview -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM7.25 5.5h1.5v1.5h-1.5V5.5zm0 3h1.5V11h-1.5V8.5z" fill="currentColor"/></svg></span>
+      Overview
+    </h2>
+    <p>Tranvel - Travel Translator ("we", "our", or "the app") is an iOS travel translator application developed by Perry Lee. This Privacy Policy explains how we handle information when you use Tranvel.</p>
+    <p><strong>The short version:</strong> Tranvel does not collect, store, or share your personal data with us or any third parties for advertising or analytics purposes. All your data stays on your device and in your personal iCloud account.</p>
+  </section>
+
+  <!-- Device Permissions -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="1.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5.5h5M5.5 8h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      Device Permissions We Request
+    </h2>
+    <p>TravelAssistant requests the following iOS permissions to power its features. All processing happens on your device.</p>
+    <div class="permission-grid">
+      <div class="perm-card">
+        <div class="label">Location</div>
+        <div class="title">When In Use</div>
+        <div class="desc">Used to show nearby places and points of interest on the map. Never stored on our servers.</div>
+      </div>
+      <div class="perm-card">
+        <div class="label">Microphone</div>
+        <div class="title">Speech Recognition</div>
+        <div class="desc">Enables real-time voice input for the Translation feature. Audio is processed by Apple's on-device Speech framework.</div>
+      </div>
+      <div class="perm-card">
+        <div class="label">Camera</div>
+        <div class="title">Camera Translation</div>
+        <div class="desc">Powers the Camera mode to translate text in photos using Apple's Vision framework. Images are never uploaded.</div>
+      </div>
+      <div class="perm-card">
+        <div class="label">iCloud</div>
+        <div class="title">Data Sync</div>
+        <div class="desc">Syncs your translations, saved places, expenses, and trips across your personal iCloud account using CloudKit.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data We Store -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 5v6c0 1.38 2.69 2.5 6 2.5S14 12.38 14 11V5" stroke="currentColor" stroke-width="1.5"/><path d="M2 8c0 1.38 2.69 2.5 6 2.5S14 9.38 14 8" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      Data Stored On Your Device &amp; iCloud
+    </h2>
+    <p>The following data is stored locally on your device and synced to your private iCloud account (CloudKit). It is <strong>never accessible to us</strong>.</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Type</th>
+          <th>Examples</th>
+          <th>Stored Where</th>
+          <th>Shared with Us?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Translation History</td>
+          <td>Source text, translated text, language pair</td>
+          <td><span class="badge badge-icloud">iCloud (Private)</span></td>
+          <td><span class="badge badge-no">No</span></td>
+        </tr>
+        <tr>
+          <td>Quick Phrases</td>
+          <td>Custom saved phrases</td>
+          <td><span class="badge badge-icloud">iCloud (Private)</span></td>
+          <td><span class="badge badge-no">No</span></td>
+        </tr>
+        <tr>
+          <td>Saved Places</td>
+          <td>Place name, address, coordinates, notes</td>
+          <td><span class="badge badge-icloud">iCloud (Private)</span></td>
+          <td><span class="badge badge-no">No</span></td>
+        </tr>
+        <tr>
+          <td>Trips &amp; Expenses</td>
+          <td>Trip name, dates, currency, expense amounts, categories</td>
+          <td><span class="badge badge-icloud">iCloud (Private)</span></td>
+          <td><span class="badge badge-no">No</span></td>
+        </tr>
+        <tr>
+          <td>Exchange Rate Cache</td>
+          <td>Currency rates fetched for offline use</td>
+          <td><span class="badge badge-no">Local Only</span></td>
+          <td><span class="badge badge-no">No</span></td>
+        </tr>
+        <tr>
+          <td>App Settings &amp; Preferences</td>
+          <td>Base currency, preferred languages, theme</td>
+          <td><span class="badge badge-no">Local Only</span></td>
+          <td><span class="badge badge-no">No</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Network Requests -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8s2-5 6-5 6 5 6 5-2 5-6 5-6-5-6-5z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      Network Requests
+    </h2>
+    <p>TravelAssistant makes limited outbound network requests solely to provide core functionality:</p>
+    <ul class="third-party-list">
+      <li>
+        <span class="tp-dot"></span>
+        <div>
+          <div class="tp-name">exchangerate-api.com — Currency Rates</div>
+          <div class="tp-desc">Used to fetch current exchange rates for the currency converter. Only the requested base currency code is sent (e.g., "USD"). No personal data is transmitted.</div>
+        </div>
+      </li>
+      <li>
+        <span class="tp-dot"></span>
+        <div>
+          <div class="tp-name">Apple iCloud / CloudKit — Data Sync</div>
+          <div class="tp-desc">Your app data is synced through your personal iCloud account, governed by Apple's Privacy Policy. We have no access to this data.</div>
+        </div>
+      </li>
+      <li>
+        <span class="tp-dot"></span>
+        <div>
+          <div class="tp-name">Apple Translation &amp; Speech Frameworks</div>
+          <div class="tp-desc">Translation and speech recognition use Apple's on-device frameworks. Depending on your iOS settings, some requests may use Apple's servers per Apple's Privacy Policy.</div>
+        </div>
+      </li>
+      <li>
+        <span class="tp-dot"></span>
+        <div>
+          <div class="tp-name">Apple App Store — In-App Purchases</div>
+          <div class="tp-desc">Premium feature purchases are processed exclusively through Apple StoreKit. We do not receive or store any payment information.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- No Tracking -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      What We Do Not Do
+    </h2>
+    <p>TravelAssistant does <strong>not</strong>:</p>
+    <ul class="third-party-list">
+      <li><span class="tp-dot"></span><div><div class="tp-name">Collect analytics or usage data</div><div class="tp-desc">No crash reporting SDKs, no analytics tools, no behavioral tracking.</div></div></li>
+      <li><span class="tp-dot"></span><div><div class="tp-name">Serve advertisements or share data with advertisers</div><div class="tp-desc">The app contains no ads and no ad-targeting SDKs.</div></div></li>
+      <li><span class="tp-dot"></span><div><div class="tp-name">Sell or share your personal data with third parties</div><div class="tp-desc">Your data is yours. It is never sold, rented, or shared.</div></div></li>
+      <li><span class="tp-dot"></span><div><div class="tp-name">Track you across apps or websites</div><div class="tp-desc">TravelAssistant has no cross-app or cross-site tracking capabilities.</div></div></li>
+    </ul>
+  </section>
+
+  <!-- Children -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 14c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      Children's Privacy
+    </h2>
+    <p>TravelAssistant is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided personal information, please contact us and we will take appropriate action.</p>
+  </section>
+
+  <!-- Your Rights -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5L2 4v4c0 3.5 2.5 6 6 7 3.5-1 6-3.5 6-7V4L8 1.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+      Your Rights &amp; Data Deletion
+    </h2>
+    <p>Since all your data is stored on your own device and iCloud account, you have full control:</p>
+    <ul class="third-party-list">
+      <li><span class="tp-dot"></span><div><div class="tp-name">Delete app data</div><div class="tp-desc">Delete individual records from within the app, or uninstall TravelAssistant to remove all local data.</div></div></li>
+      <li><span class="tp-dot"></span><div><div class="tp-name">Remove iCloud data</div><div class="tp-desc">Go to Settings → [Your Name] → iCloud → Manage Account Storage to remove TravelAssistant's iCloud data.</div></div></li>
+      <li><span class="tp-dot"></span><div><div class="tp-name">Revoke permissions</div><div class="tp-desc">Go to Settings → Privacy & Security on your iPhone to revoke Location, Microphone, or Camera access at any time.</div></div></li>
+    </ul>
+  </section>
+
+  <!-- Changes -->
+  <section>
+    <h2>
+      <span class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M13.5 8A5.5 5.5 0 1 1 8 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.5 1.5v3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Changes to This Policy
+    </h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last Updated" date at the top of this page. Continued use of TravelAssistant after changes constitutes your acceptance of the revised policy. For significant changes, we will notify you within the app.</p>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <div class="contact-box">
+      <h2 style="border:none; padding:0; margin-bottom:12px; justify-content:center; color:#fff;">Questions?</h2>
+      <p>If you have any questions about this Privacy Policy or how TravelAssistant handles your data, please reach out.</p>
+      <a class="contact-email" href="mailto:lpgreat@qq.com">lpgreat@qq.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 Perry Lee · Tranvel - Travel Translator · All rights reserved
+</footer>
+
+</body>
+</html>
